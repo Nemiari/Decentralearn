@@ -1,0 +1,18 @@
+{
+	"folders": [
+		{ "name": "App", "path": "./app" },
+		{ "name": "Components", "path": "./components" },
+		{ "name": "lib:Client", "path": "./lib/client" },
+		{ "name": "lib:Server", "path": "./lib/domain" },
+		{ "name": "Types", "path": "./types" },
+		{ "name": "[Project root]", "path": "." },
+	],
+	"settings": {
+		"nixEnvSelector.suggestion": false
+	},
+	"extensions": {
+		"recommendations": [
+			"arrterian.nix-env-selector"
+		]
+	}
+}

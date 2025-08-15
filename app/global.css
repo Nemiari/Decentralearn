@@ -1,0 +1,137 @@
+@import 'tailwindcss';
+@source '../*.{js,ts,jsx,tsx,mdx}';
+
+@import "./styles/pixel.css";
+
+@layer components{
+	@import 'semantic-ui-css/semantic.min.css';
+}
+
+@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:is(media *));
+
+body {
+	--tablet: 768px;
+	--desktop: 1024px;
+	--desktop-large: 1280px;
+
+	margin: 0;
+	padding: 0;
+	min-height: 100vh;
+	-webkit-text-size-adjust: 100%;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.main-content {
+	width: 100%;
+	position: relative;
+}
+
+
+
+/* Mobile container spacing */
+.mobile-container {
+	padding-left: 12px;
+	padding-right: 12px;
+	@media (min-width: 768px) { padding-left: 24px; padding-right: 24px; }
+	@media (min-width: 1024px) { padding-left: 32px; padding-right: 32px; }
+}
+
+
+/* Responsive grid layouts */
+.responsive-grid-2 {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0.5rem;
+	@media (min-width: 768px) { gap: 1rem; }
+}
+.responsive-grid-3 {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 0.5rem;
+	@media (min-width: 768px) { gap: 1rem; }
+}
+.responsive-grid-5 {
+	display: grid;
+	grid-template-columns: repeat(5, 1fr);
+	gap: 0.25rem;
+	@media (min-width: 768px) { gap: 0.5rem; }
+}
+
+
+/* Hide/show elements based on screen size */
+.mobile-only { display: block; }
+.tablet-up { display: none; }
+@media (min-width: 768px) {
+	.mobile-only { display: none; }
+	.tablet-up { display: block; }
+}
+
+/* Responsive text sizes */
+@utility text-responsive-xs {
+	font-size: 0.75rem;
+	@media (min-width: 768px) { font-size: 0.875rem; }
+}
+@utility text-responsive-sm {
+	font-size: 0.875rem;
+	@media (min-width: 768px) { font-size: 1rem; }
+}
+@utility text-responsive-base {
+	font-size: 1rem;
+	@media (min-width: 768px) { font-size: 1.125rem; }
+}	
+@utility text-responsive-lg {
+	font-size: 1.125rem;	
+	@media (min-width: 768px) { font-size: 1.25rem; }
+	@media (min-width: 1024px) { font-size: 1.5rem; }
+}
+@utility text-responsive-xl {
+	font-size: 1.5rem;	
+	@media (min-width: 768px) { font-size: 1.5rem; }
+	@media (min-width: 1024px) { font-size: 1.75rem; }
+}
+
+/* Modal System Styles */
+.modal-stack {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	pointer-events: none;
+}
+
+
+.modal-overlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: rgba(0, 0, 0, 0.5);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 1rem;
+	pointer-events: auto;
+}
+
+.modal-content {
+	background: white;
+	max-width: 90vw;
+	max-height: 90vh;
+	overflow: auto;
+	position: relative;
+	animation: modalFadeIn 0.2s ease-out;
+}
+
+@keyframes modalFadeIn {
+	from {
+		opacity: 0;
+		transform: scale(0.95) translateY(-10px);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1) translateY(0);
+	}
+}

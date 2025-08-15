@@ -1,0 +1,31 @@
+# See https://git-scm.com/docs/gitignore
+
+## Testing (WIP)
+*.test.*
+*.spec.*
+jest.*
+
+# Runtime
+*.log*
+/data/db/
+
+# Development
+*TODO*
+NOTES/
+.env*
+/node_modules/
+.github/
+.vscode/
+
+# Next.js and Vercel
+next-env.d.ts
+/.next/
+/out/
+.vercel
+
+# typescript
+*.tsbuildinfo
+
+# OS junk
+.DS_Store
+Thumbs.db

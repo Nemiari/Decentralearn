@@ -6,7 +6,7 @@ import { usersDB } from '@/types/data/User'
 import { listingsSchema } from '@/types/data/Listing'
 import { organizationsSchema } from '@/types/data/Org'
 import { seedMockData } from '../domain/mock'
-import { transfersDB } from '@/types/data/Tranfer'
+// import { transfersDB } from '@/types/data/Transaction'
 
 const dbPath = path.join(process.cwd(), 'data', 'db', 'app.db')
 
@@ -34,7 +34,7 @@ const initSchema = async () => {
 	db.exec(`CREATE TABLE IF NOT EXISTS ${usersDB.schema}`)
 	db.exec(`CREATE TABLE IF NOT EXISTS ${tasksSchema}`)
 	db.exec(`CREATE TABLE IF NOT EXISTS ${listingsSchema}`)
-	db.exec(`CREATE TABLE IF NOT EXISTS ${transfersDB.schema}`)
+	// db.exec(`CREATE TABLE IF NOT EXISTS ${transfersDB.schema}`)
 	db.exec(`CREATE TABLE IF NOT EXISTS ${organizationsSchema}`)
 
 	// // Create indexes for better performance
